@@ -1,0 +1,16 @@
+# BoltzGen: バインダー設計 (環状ペプチド・タンパク質)
+# 必要なファイル:
+#   input/boltzgen/{sample}.cif          ← ターゲット構造
+#   input/boltzgen/{sample}_design.yaml  ← 設計パラメータ (chains, binding residues 等)
+#
+# 例:
+#   cp ../structural-bioinfo-containers/example/boltzgen/input/8jjs.cif input/boltzgen/
+#   cp ../structural-bioinfo-containers/example/boltzgen/input/cyclicdesign.yaml input/boltzgen/8jjs_design.yaml
+
+samples:
+  - 8jjs
+
+# global config.yaml の params.boltzgen を上書きしたい場合はコメントアウトを外す
+# params:
+#   num_designs: 3
+#   budget: 30

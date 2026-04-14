@@ -1,0 +1,16 @@
+[workspace]
+name = "structural-bioinfo-workflow"
+version = "0.1.0"
+description = "Snakemake workflow for structural bioinformatics containers"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+snakemake = ">=8.0,<9"
+pyyaml = ">=6.0"
+
+[tasks]
+validate = "python workflow/scripts/validate_workflow.py"
+dry-run = "snakemake -n --cores 1"
+run = "snakemake --cores 1"
+dag = "snakemake --dag | dot -Tsvg > dag.svg"

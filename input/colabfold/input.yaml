@@ -1,0 +1,14 @@
+# ColabFold: 配列 → 構造予測 (AlphaFold2 ベース)
+# 必要なファイル: input/colabfold/{sample}.fasta
+#
+# 例:
+#   cp ../structural-bioinfo-containers/example/colabfold/input/1BJP_1.fasta input/colabfold/
+
+samples:
+  - 1BJP_1
+
+# global config.yaml の params.colabfold を上書きしたい場合はコメントアウトを外す
+# params:
+#   num_recycle: 3
+#   num_models: 5
+#   extra_args: ""

@@ -1,0 +1,18 @@
+# Snakemake
+.snakemake/
+
+# 実行結果・ログ（入力ファイルのみコミット）
+results/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# pixi
+.pixi/
+
+# OS
+.DS_Store

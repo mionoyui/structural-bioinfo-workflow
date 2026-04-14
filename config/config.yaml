@@ -1,0 +1,54 @@
+# ── Resources ─────────────────────────────────────────────────────────────────
+resources:
+  gpu_flag: "--gpus all"
+  shm_size: "8g"
+  cache:
+    boltz:       "~/.boltz"
+    colabfold:   "~/.cache/colabfold"
+    huggingface: "~/.cache/huggingface"
+    triton:      "~/.cache/triton"       # Boltz/BoltzGen共用 Triton JITキャッシュ
+
+# ── Containers ────────────────────────────────────────────────────────────────
+containers:
+  boltz:
+    image: "ghcr.io/mionoyui/boltz:2.2.1"
+    cuda: 13
+  colabfold:
+    image: "ghcr.io/mionoyui/colabfold:1.6.1"
+    cuda: 12
+  proteinmpnn:
+    image: "ghcr.io/mionoyui/proteinmpnn:1.0.1"
+    cuda: 12
+  boltzgen:
+    image: "ghcr.io/mionoyui/boltzgen:0.3.1"
+    cuda: 13
+
+# ── Tool parameters ───────────────────────────────────────────────────────────
+params:
+  boltz:
+    accelerator: "gpu"
+    recycling_steps: 3
+    diffusion_samples: 1
+    extra_args: ""
+
+  colabfold:
+    num_recycle: 3
+    num_models: 5
+    extra_args: ""
+
+  proteinmpnn:
+    num_seq_per_target: 10
+    sampling_temp: "0.1"
+    extra_args: ""
+
+  boltzgen:
+    num_designs: 3
+    budget: 30
+
+# ── Output directories ────────────────────────────────────────────────────────
+outdir:
+  boltz:       "results/boltz"
+  colabfold:   "results/colabfold"
+  proteinmpnn: "results/proteinmpnn"
+  boltzgen:    "results/boltzgen"
+  logs:        "logs"

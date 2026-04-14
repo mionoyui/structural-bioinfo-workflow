@@ -1,0 +1,14 @@
+# ProteinMPNN: 構造 → 配列設計 (逆折り畳み)
+# 必要なファイル: input/proteinmpnn/{sample}.pdb
+#
+# 例:
+#   cp ../structural-bioinfo-containers/example/proteinmpnn/input/6MRR.pdb input/proteinmpnn/
+
+samples:
+  - 6MRR
+
+# global config.yaml の params.proteinmpnn を上書きしたい場合はコメントアウトを外す
+# params:
+#   num_seq_per_target: 10
+#   sampling_temp: "0.1"
+#   extra_args: ""

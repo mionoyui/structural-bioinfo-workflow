@@ -1,0 +1,15 @@
+# Boltz: 配列 → 構造予測
+# 必要なファイル: input/boltz/{sample}.fasta
+#   FASTAのヘッダー形式: >A|protein  (chain|type)
+#
+# 例:
+#   cp ../structural-bioinfo-containers/example/boltz/input/input.fasta input/boltz/example_protein.fasta
+
+samples:
+  - example_protein
+
+# global config.yaml の params.boltz を上書きしたい場合はコメントアウトを外す
+# params:
+#   recycling_steps: 3
+#   diffusion_samples: 1
+#   extra_args: ""
